@@ -11,44 +11,68 @@ The Context Engine collects code, logs, and telemetry from the platform and prep
 - Branch and commit SHA from the failure
 - Source code stored in the remediation record
 - Repository metadata (language, framework)
+- Related code chunks from vector similarity search (v2)
 
 ## Processing
 
-### Current Implementation
+### Context Engine v1 — Structured Bundles
 
-The Context Engine currently operates inline within the AI Worker. When a remediation task is picked up:
+The Context Engine assembles provenance-tracked `ContextBundle` objects with labeled fragments:
 
 1. **Error context extraction** — The error log, file path, branch, and commit SHA are read from the remediation record
-2. **Source code inclusion** — The source code stored in the `rem_source_code` field is included directly in the prompt
-3. **Metadata assembly** — Language detection from file extension, repository identifiers, and trigger source are added as context
+2. **Source code inclusion** — Fetched from git at the specified commit/branch, or the stored `rem_source_code` field
+3. **Description context** — User-provided description (if distinct from error log)
+4. **Security metadata** — Severity, category, CWE, rule from security scan findings
 
-### Planned: Vector-Based Retrieval
+Each fragment carries a `ContextSource` label (`error_log`, `git_fetch`, `user_input`, `security_finding`, `vector_search`) for provenance tracking.
 
-The current implementation sends only the source code stored directly in the remediation record. A planned enhancement will add embedding-based search over the full repository:
+### Context Engine v2 — Vector-Based Retrieval
 
-1. Repository files are chunked and embedded into a vector store
-2. The error context is used as a query against the vector store
-3. The most relevant code chunks are retrieved and included in the prompt
-4. This provides richer context beyond the single affected file
+The v2 enhancement adds embedding-based search over repository code:
+
+1. **Indexing** — Repository files are crawled via git tree, split into overlapping chunks (60 lines, 10-line overlap), and embedded using TF-IDF feature hashing into 512-dimensional vectors
+2. **Lazy indexing** — Repos are indexed on first access (when a remediation for that repo is processed) and cached in memory
+3. **Similarity search** — Error log + description + file path are embedded as a query; cosine similarity finds the top-3 most relevant code chunks from the same repo
+4. **Fragment inclusion** — Retrieved chunks (above a 0.15 similarity threshold, excluding the target file itself) are added as `vector_search` fragments in the context bundle
+
+The embedding approach uses feature hashing (hashing trick) with FNV-1a, which is self-contained and requires no external API. It can be upgraded to real embeddings (OpenAI, Cohere) by swapping the `Embed()` function.
 
 ## Outputs
 
-- Assembled prompt context (error log + source code + metadata)
-- Formatted input for the Prompt Template system
+- `ContextBundle` with labeled fragments and provenance tracking
+- JSON-serialized bundle stored in remediation metadata for audit
+- Formatted user prompt via `BuildPromptFromBundle()`
+
+## API Endpoints
+
+| Method | Path | Description |
+|--------|------|-------------|
+| POST | `/vector-search/index` | Index a repository for vector search |
+| POST | `/vector-search/search` | Query indexed code by similarity |
+| GET | `/vector-search/stats` | Report vector store statistics |
 
 ## Key Paths
 
 | Purpose | Path |
 |---------|------|
-| AI Worker (contains current context assembly) | `app/services/aiworker/worker.go` |
+| Context Engine service | `app/services/contextengine/service.go` |
+| Context types (bundle, fragment) | `app/services/contextengine/types.go` |
+| Prompt builder | `app/services/contextengine/prompt.go` |
+| Vector store (in-memory) | `app/services/vectorstore/store.go` |
+| TF-IDF embedding | `app/services/vectorstore/embedding.go` |
+| Code indexer | `app/services/vectorstore/indexer.go` |
+| Vector search controller | `app/api/controller/vectorsearch/controller.go` |
+| Vector search handler | `app/api/handler/vectorsearch/handler.go` |
 
 ## Status
 
-**Prototype** — Context assembly is implemented inline within the AI Worker. It works for the current use case (error log + single file). Vector-based retrieval across the full repository is planned.
+**Implemented** — Both v1 (structured provenance bundles) and v2 (vector-based retrieval) are implemented and integrated into the AI remediation pipeline.
 
 ## Future Work
 
-- Embedding-based vector retrieval over full repository content
+- Upgrade to real embedding models (OpenAI, Cohere) for higher-quality vectors
+- Persistent vector storage (pg_vector) instead of in-memory
 - Multi-file context inclusion for cross-file bugs
 - Dependency graph analysis for import chain context
 - Historical remediation context (similar past fixes)
+- Incremental indexing (re-index only changed files on push)

@@ -19,8 +19,8 @@
 | Security Scanner | **Implemented** | SAST, SCA, secret scanning, finding tracking |
 | Security → remediation bridge | **Implemented** | Scan findings auto-trigger remediation tasks |
 | Quality Gates | **Implemented** | Rule CRUD, evaluation engine, coverage/complexity/style policies |
-| Solo Gate Engine | **Implemented** | Strict/balanced/prototype enforcement modes |
-| Health Monitor | **Implemented** | HTTP endpoint checks, uptime tracking, result history |
+| Solo Gate Engine | **Implemented** | Strict/balanced/prototype enforcement modes; persisted config per space (`GET/PATCH /solo-gate/config`); gate-aware auto-apply + auto-merge suppression |
+| Health Monitor | **Implemented** | HTTP endpoint checks, uptime tracking, result history, anomaly detection (latency spikes/drift, error bursts, flapping) |
 | Feature Flags | **Implemented** | Boolean and multivariate flags per space |
 | Tech Debt Tracker | **Implemented** | Item CRUD, severity, categorization |
 | Auto-Pipeline | **Implemented** | Stack detection, CI/CD YAML generation from file paths |
@@ -28,12 +28,13 @@
 | Context Engine v1 | **Implemented** | Structured context bundles with provenance tracking; replaces raw string prompts |
 | Validation Service | **Implemented** | Pipeline-based validation of applied remediations with background poller |
 | Remediation Metrics | **Implemented** | Time-windowed metrics: success rate, avg confidence, MTTF, by-trigger breakdown |
-| Vector retrieval (Code Context Engine v2) | **Planned** | Embedding-based search for richer LLM context |
+| Vector retrieval (Code Context Engine v2) | **Implemented** | TF-IDF feature hashing with cosine similarity; lazy repo indexing; `POST /vector-search/index`, `POST /vector-search/search`, `GET /vector-search/stats` |
 | Draft-PR delivery | **Implemented** | `POST /remediations/{id}/apply` creates fix branch + draft PR |
-| Auto-merge (Agent Controller) | **Planned** | Configurable auto-merge for high-confidence patches |
-| Signal Correlator | **Planned** | Cross-signal correlation between errors, failures, and metrics |
-| Multi-agent MCP orchestration | **Planned** | Coordinate multiple AI agents across platform operations |
-| Self-healing pipelines | **Planned** | Detect failure → generate fix → re-run pipeline automatically |
+| Auto-merge (Agent Controller) | **Implemented** | Validation poller auto-merges PR via `SOLODEV_AI_REMEDIATION_AUTO_MERGE_AFTER_VALIDATION` |
+| Signal Correlator | **Implemented** | Cross-domain correlation: errors + pipeline failures + health checks + security findings → grouped incidents |
+| Multi-agent MCP orchestration | **Implemented** | Agent sessions with role-based tool scoping; handoff protocol; workflow templates (self_heal, full_audit, continuous) |
+| Webhook Notifications | **Implemented** | Remediation completed/applied events delivered to registered webhooks |
+| Self-healing pipelines | **Implemented** | Pipeline failure watcher → error bridge → AI fix → auto-apply → auto-validate → auto-merge |
 
 ## What Works End-to-End Today
 
@@ -47,22 +48,30 @@
 8. Dashboard shows loop health (awaiting apply, awaiting validation, validation failed)
 9. Dashboard shows 30-day remediation metrics (success rate, avg confidence, MTTF)
 10. Context engine builds provenance-tracked bundles for AI prompts
+11. Health check failures (3+ consecutive) → Health Bridge creates remediation → AI Worker generates patch
+12. Remediation completed/applied → Webhook notifications delivered to registered space webhooks
+13. Pipeline failure → Watcher detects → Error bridge creates remediation → AI patch → Auto-apply → Auto-validate → Auto-merge
+14. Validated remediation with auto-merge enabled → Squash-merge PR → Delete fix branch → Fully autonomous self-healing
+15. Signal Correlator groups recent errors, pipeline failures, health degradation, and security findings into correlated incidents
+16. Solo Gate config (strict/balanced/prototype) persisted per space → gate-aware auto-apply thresholds in AI worker → auto-merge suppressed in strict mode
+17. Vector search: index repo code → TF-IDF embeddings → cosine similarity retrieval → related code included in AI remediation context as vector_search fragments
+18. Multi-agent orchestration: agent sessions with role-based tool scoping (monitor/remediate/validate/triage) → handoff protocol → workflow templates (self_heal, full_audit, continuous)
+19. Health check anomaly detection: Z-score spike detection, latency drift analysis, error burst detection, flapping detection → `GET /health-checks/anomalies`
 
 ## What Does Not Work Yet
 
-1. Auto-triggered PR creation on remediation completion (requires explicit apply call)
-2. Auto-merge for high-confidence patches
-3. Self-healing pipeline loop (fix → re-run → verify fully automated)
-4. Vector-based code retrieval for richer AI context (Context Engine v2)
-5. Cross-signal correlation
-6. Multi-agent orchestration
+1. ~~Auto-triggered PR creation~~ — Implemented via `SOLODEV_AI_REMEDIATION_AUTO_APPLY_MIN_CONFIDENCE` (confidence-based) and `SOLODEV_AI_REMEDIATION_CREATE_FIX_BRANCH` (unconditional)
+2. ~~Auto-merge for high-confidence patches~~ — Implemented via `SOLODEV_AI_REMEDIATION_AUTO_MERGE_AFTER_VALIDATION` (squash-merge after validation passes)
+3. ~~Self-healing pipeline loop~~ — Implemented: pipeline watcher (60s poll) → error bridge → AI fix → auto-apply + auto-validate
+4. ~~Vector-based code retrieval for richer AI context (Context Engine v2)~~ — Implemented: TF-IDF feature hashing + cosine similarity, lazy repo indexing, integrated into context engine v2
+5. ~~Cross-signal correlation~~ — Implemented: `GET /signals/correlate` groups signals by time window + entity into correlated incidents
+6. ~~Multi-agent orchestration~~ — Implemented: agent sessions, role-based tool scoping, handoff protocol, workflow templates
 
 ## Known Limitations
 
 - Binary and some CLI commands still use the `gitness` name from upstream
-- Finding status update route is not yet registered in the router
-- Health check → remediation path is not yet connected
-- No external webhook or notification delivery
+- Health check runner executes checks every 30s; failures auto-create remediations after 3 consecutive failures
+- Webhook notifications fire for remediation events; other module events (errors, scans, health) not yet wired
 - GitHub Actions CI is disabled; local `make verify` is the active gate
 - Dashboard surfaces for pipelines, quality, health, feature flags, and tech debt are catalog-level, not daily-driver-ready
 - MCP tool/resource/prompt counts are coded, not runtime-gated (the wiki lists fixed numbers)

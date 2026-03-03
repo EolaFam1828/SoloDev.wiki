@@ -1,8 +1,7 @@
 # Milestones
 
-> **Status as of March 2026:** Phase 1 is complete. Phase 2 core loop is shipped —
-> delivery, validation, context engine v1, metrics, and the operator UI are all live.
-> Vector retrieval (context engine v2), auto-merge, and self-healing remain planned.
+> **Status as of March 2026:** Phase 1 is complete. Phase 2 is complete. Phase 3 core items
+> (multi-agent orchestration, self-healing pipelines, signal correlator) are shipped.
 > GitHub Actions are disabled; local `make verify` is the contributor gate.
 
 ## Phase 1 — Foundation (Complete)
@@ -41,9 +40,9 @@ Close the loop from failure detection to applied fix.
 | Remediation metrics and success rate tracking | **Done** |
 | Dashboard loop health + metrics panels | **Done** |
 | MCP `remediation_validate` and `remediation_metrics` tools | **Done** |
-| Vector retrieval over repository for richer LLM context | Planned |
-| Confidence-based auto-merge for trivial fixes | Planned |
-| Self-healing pipeline re-run flow | Planned |
+| Vector retrieval over repository for richer LLM context | **Done** |
+| Confidence-based auto-merge for trivial fixes | **Done** |
+| Self-healing pipeline re-run flow | **Done** |
 
 ## Phase 3 — Autonomous Operations
 
@@ -51,11 +50,11 @@ Enable AI agents to operate the platform with minimal human intervention.
 
 | Milestone | Status |
 |-----------|--------|
-| Multi-agent MCP orchestration | Planned |
-| Self-healing pipeline loops | Planned |
-| Signal Correlator (cross-domain error analysis) | Planned |
+| Multi-agent MCP orchestration | **Done** |
+| Self-healing pipeline loops | **Done** |
+| Signal Correlator (cross-domain error analysis) | **Done** |
 | Agent-driven deployment decisions | Planned |
-| Anomaly detection from health check trends | Planned |
+| Anomaly detection from health check trends | **Done** |
 
 ## Phase 4 — Platform Maturity
 

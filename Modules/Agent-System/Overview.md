@@ -64,11 +64,11 @@ The Agent System is the external interface of the SoloDev Loop. While the intern
 | Compound Tools (5) | Implemented |
 | Resources (7) | Implemented |
 | Prompts (5) | Implemented |
-| Multi-agent orchestration | Planned |
+| Multi-agent orchestration | Implemented |
 
 ## Future Work
 
-- Multi-agent MCP orchestration (coordinate multiple agents)
+- ~~Multi-agent MCP orchestration (coordinate multiple agents)~~ — Implemented
 - Agent-driven deployment decisions
 - Agent memory and context persistence across sessions
-- Agent authentication and authorization scoping
+- ~~Agent authentication and authorization scoping~~ — Implemented (role-based tool scoping)
