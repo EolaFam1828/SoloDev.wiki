@@ -2,13 +2,11 @@
 
 This section tracks where SoloDev is today, what is planned next, and the longer arc of the project.
 
-## In This Section
+## Start With
 
-| Page | Purpose |
-| --- | --- |
-| [Current State](Current-State) | What is already implemented and usable today. |
-| [Milestones](Milestones) | The next concrete delivery checkpoints. |
-| [Long-Term Vision](Long-Term-Vision) | The bigger product direction beyond the current release cycle. |
+- [Current State](Current-State): what is already implemented and usable today.
+- [Milestones](Milestones): the next concrete delivery checkpoints.
+- [Long-Term Vision](Long-Term-Vision): the bigger product direction beyond the current release cycle.
 
 ## Suggested Order
 

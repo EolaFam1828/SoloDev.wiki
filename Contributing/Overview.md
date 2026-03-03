@@ -2,14 +2,12 @@
 
 This section is for people who want to work on SoloDev itself. It covers setup, standards, and how architectural decisions are documented.
 
-## In This Section
+## Start With
 
-| Page | What you get |
-| --- | --- |
-| [How to Contribute](How-To-Contribute) | The contribution model and expected workflow. |
-| [Development Setup](Development-Setup) | The local environment required to work on the codebase. |
-| [Coding Standards](Coding-Standards) | Style and implementation expectations for contributions. |
-| [Architecture Decisions](Architecture-Decisions) | The decision log and how changes are justified. |
+- [How to Contribute](How-To-Contribute): the contribution model and expected workflow.
+- [Development Setup](Development-Setup): the local environment required to work on the codebase.
+- [Coding Standards](Coding-Standards): style and implementation expectations for contributions.
+- [Architecture Decisions](Architecture-Decisions): the decision log and how changes are justified.
 
 ## Recommended Order
 

@@ -2,13 +2,11 @@
 
 This section is the lookup layer of the wiki. Use it when you already understand the product and need terminology, comparisons, or quick answers.
 
-## In This Section
+## Start With
 
-| Page | Use it for |
-| --- | --- |
-| [Glossary](Glossary) | Definitions of product and architecture terms. |
-| [FAQ](FAQ) | Short answers to recurring product and usage questions. |
-| [Comparisons](Comparisons) | Positioning SoloDev against adjacent tools and approaches. |
+- [Glossary](Glossary): definitions of product and architecture terms.
+- [FAQ](FAQ): short answers to recurring product and usage questions.
+- [Comparisons](Comparisons): positioning SoloDev against adjacent tools and approaches.
 
 ## Best Entry Points
 

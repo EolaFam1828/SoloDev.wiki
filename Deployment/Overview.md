@@ -4,11 +4,9 @@ This section explains where SoloDev can run and how the operational model change
 
 ## Deployment Paths
 
-| Page | Use it when |
-| --- | --- |
-| [Local Deployment](Local-Deployment) | You want a single-machine setup for evaluation or development. |
-| [Self-Hosted](Self-Hosted) | You want to run SoloDev in your own environment with more durable infrastructure. |
-| [Scaling](Scaling) | You need to think about growth, workload distribution, and production hardening. |
+- [Local Deployment](Local-Deployment): use this for a single-machine setup for evaluation or development.
+- [Self-Hosted](Self-Hosted): use this when you want SoloDev in your own environment with more durable infrastructure.
+- [Scaling](Scaling): use this when you need to think about growth, workload distribution, and production hardening.
 
 ## Recommended Order
 

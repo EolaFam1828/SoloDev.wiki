@@ -2,13 +2,11 @@
 
 This section shows SoloDev in motion. Each page follows a real operating scenario from signal detection to fix application.
 
-## In This Section
+## Start With
 
-| Workflow | What it demonstrates |
-| --- | --- |
-| [Pipeline Failure Remediation](Pipeline-Failure-Remediation) | A CI/CD failure becomes a remediation task and AI-generated patch. |
-| [Runtime Error Fix](Runtime-Error-Fix) | A production-style application error flows into the remediation loop. |
-| [Agent-Assisted Development](Agent-Assisted-Development) | An AI agent uses SoloDev's MCP tools to inspect and act on platform state. |
+- [Pipeline Failure Remediation](Pipeline-Failure-Remediation): a CI/CD failure becomes a remediation task and AI-generated patch.
+- [Runtime Error Fix](Runtime-Error-Fix): a production-style application error flows into the remediation loop.
+- [Agent-Assisted Development](Agent-Assisted-Development): an AI agent uses SoloDev's MCP tools to inspect and act on platform state.
 
 ## Recommended Reading Order
 

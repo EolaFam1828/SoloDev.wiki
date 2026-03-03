@@ -1,41 +1,83 @@
 # SoloDev
 
-Build, observe, and repair software from one system.
+<p align="center">
+  <img src="assets/solodev-hero.svg" alt="SoloDev hero" width="920">
+</p>
 
-SoloDev is an open-source DevOps platform built on [Gitness by Harness](https://github.com/harness/gitness) and extended with an AI remediation layer. Instead of forcing you to stitch together Git hosting, pipelines, error tracking, security findings, and patch generation across separate tools, SoloDev keeps the loop in one place.
+<p align="center"><strong>AI-native DevOps for solo builders.</strong></p>
 
-![SoloDev documentation map](assets/solodev-docs-map.svg)
+<p align="center">SoloDev extends <a href="https://github.com/harness/gitness">Gitness by Harness</a> with a closed-loop remediation layer that turns failures into patches.</p>
 
-> Best first read for most people: [Why SoloDev](Why-SoloDev), then [Core Concepts](Core-Concepts/Overview), then either [Getting Started](Getting-Started/Overview) to run it or [Architecture Overview](Architecture/Overview) to inspect the design.
+> New here? Read [Why SoloDev](Why-SoloDev), then [Core Concepts](Core-Concepts/Overview), then choose either [Getting Started](Getting-Started/Overview) to run it or [Architecture Overview](Architecture/Overview) to inspect the design.
 
-## Choose Your Path
+## Start Here
 
-| If you want to... | Start here | Then go to |
-| --- | --- | --- |
-| Understand the product | [Why SoloDev](Why-SoloDev) | [Core Concepts](Core-Concepts/Overview)<br>[Architecture Overview](Architecture/Overview) |
-| Get it running fast | [Getting Started](Getting-Started/Overview) | [Quick Start](Getting-Started/Quick-Start)<br>[First Pipeline](Getting-Started/First-Pipeline) |
-| Understand how AI remediation works | [The SoloDev Loop](Core-Concepts/The-SoloDev-Loop) | [Workflows Overview](Workflows/Overview)<br>[AI Layer Overview](Modules/AI-Layer/Overview) |
-| Explore the product surface | [Modules Overview](Modules/Overview) | [API Overview](API/Overview)<br>[Reference Overview](Reference/Overview) |
-| Contribute to the project | [Contributing Overview](Contributing/Overview) | [Development Setup](Contributing/Development-Setup)<br>[Architecture Decisions](Contributing/Architecture-Decisions) |
+### Understand the product
 
-## The SoloDev Loop
+Read these first if you want the pitch, the mental model, and the system shape.
 
-![SoloDev loop](assets/solodev-loop.svg)
+- [Why SoloDev](Why-SoloDev)
+- [Core Concepts](Core-Concepts/Overview)
+- [Architecture Overview](Architecture/Overview)
 
-## Documentation Map
+### Run it locally
 
-| Section | What it covers | Best entry point |
-| --- | --- | --- |
-| [Core Concepts](Core-Concepts/Overview) | The mental model, vocabulary, and design rules behind the platform. | [Overview](Core-Concepts/Overview) |
-| [Architecture](Architecture/Overview) | System layers, data flow, topology, and implementation mapping. | [Overview](Architecture/Overview) |
-| [Modules](Modules/Overview) | Product capabilities grouped from core platform to AI and agents. | [Overview](Modules/Overview) |
-| [Workflows](Workflows/Overview) | End-to-end examples that show the loop in action. | [Overview](Workflows/Overview) |
-| [API](API/Overview) | REST endpoints, events, authentication, and MCP integration. | [Overview](API/Overview) |
-| [Getting Started](Getting-Started/Overview) | Installation, first-run steps, and first platform loops. | [Overview](Getting-Started/Overview) |
-| [Deployment](Deployment/Overview) | Local, self-hosted, and scaling guidance. | [Overview](Deployment/Overview) |
-| [Roadmap](Roadmap/Overview) | Current state, milestones, and long-term direction. | [Overview](Roadmap/Overview) |
-| [Contributing](Contributing/Overview) | Setup, coding standards, and project contribution flow. | [Overview](Contributing/Overview) |
-| [Reference](Reference/Overview) | FAQ, glossary, and comparisons for fast lookup. | [Overview](Reference/Overview) |
+Use this path if your goal is to get a working instance and see the first platform loops.
+
+- [Getting Started](Getting-Started/Overview)
+- [Quick Start](Getting-Started/Quick-Start)
+- [First Pipeline](Getting-Started/First-Pipeline)
+- [First Remediation](Getting-Started/First-Remediation)
+
+### See the loop in action
+
+Use these pages if you want examples before implementation detail.
+
+- [The SoloDev Loop](Core-Concepts/The-SoloDev-Loop)
+- [Workflows Overview](Workflows/Overview)
+- [AI Layer Overview](Modules/AI-Layer/Overview)
+- [Pipeline Failure Remediation](Workflows/Pipeline-Failure-Remediation)
+
+### Explore the platform surface
+
+Use these pages if you are evaluating capability breadth, APIs, or agent integration.
+
+- [Modules Overview](Modules/Overview)
+- [API Overview](API/Overview)
+- [Reference Overview](Reference/Overview)
+- [Roadmap Overview](Roadmap/Overview)
+
+### Contribute to the project
+
+Use this path if you want to work on SoloDev itself.
+
+- [Contributing Overview](Contributing/Overview)
+- [Development Setup](Contributing/Development-Setup)
+- [Coding Standards](Contributing/Coding-Standards)
+- [Architecture Decisions](Contributing/Architecture-Decisions)
+
+---
+
+## What Makes SoloDev Different
+
+- It keeps source control, pipelines, runtime signals, findings, and remediation in one platform.
+- It connects operational failures directly to AI patch generation instead of leaving the developer to bridge tools manually.
+- It supports both human review and MCP-connected agent workflows.
+- It stays open source and self-hostable.
+
+---
+
+## Documentation Hubs
+
+- [Core Concepts](Core-Concepts/Overview): the mental model, terminology, and design rules.
+- [Architecture](Architecture/Overview): layers, data flow, topology, and implementation mapping.
+- [Modules](Modules/Overview): the product surface grouped from core platform to AI and agents.
+- [Workflows](Workflows/Overview): end-to-end examples of the remediation loop in action.
+- [API](API/Overview): REST endpoints, events, authentication, and MCP access.
+- [Getting Started](Getting-Started/Overview): installation, first-run setup, and first loops.
+- [Deployment](Deployment/Overview): local, self-hosted, and scaling guidance.
+- [Contributing](Contributing/Overview): setup, standards, and contribution flow.
+- [Reference](Reference/Overview): glossary, FAQ, and comparisons.
 
 ## Quick Start
 
@@ -46,6 +88,23 @@ docker compose up -d
 ```
 
 Open [http://localhost:3000](http://localhost:3000), create an account, then continue with [First Pipeline](Getting-Started/First-Pipeline) or [First Remediation](Getting-Started/First-Remediation).
+
+<details>
+<summary>Need the full map?</summary>
+
+- [Why SoloDev](Why-SoloDev)
+- [Core Concepts](Core-Concepts/Overview)
+- [Architecture Overview](Architecture/Overview)
+- [Modules Overview](Modules/Overview)
+- [Workflows Overview](Workflows/Overview)
+- [API Overview](API/Overview)
+- [Getting Started](Getting-Started/Overview)
+- [Deployment Overview](Deployment/Overview)
+- [Roadmap Overview](Roadmap/Overview)
+- [Contributing Overview](Contributing/Overview)
+- [Reference Overview](Reference/Overview)
+
+</details>
 
 ## License
 

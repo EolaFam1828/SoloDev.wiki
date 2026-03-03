@@ -4,13 +4,11 @@ This section is the operator path: install SoloDev, launch it locally, and walk 
 
 ## Start Here
 
-| Page | Outcome |
-| --- | --- |
-| [Requirements](Requirements) | Confirm what you need before installation. |
-| [Installation](Installation) | Set up the local environment and dependencies. |
-| [Quick Start](Quick-Start) | Get SoloDev running with the shortest path. |
-| [First Pipeline](First-Pipeline) | Create and execute a pipeline inside the platform. |
-| [First Remediation](First-Remediation) | Watch a failure turn into an AI remediation task. |
+- [Requirements](Requirements): confirm what you need before installation.
+- [Installation](Installation): set up the local environment and dependencies.
+- [Quick Start](Quick-Start): get SoloDev running with the shortest path.
+- [First Pipeline](First-Pipeline): create and execute a pipeline inside the platform.
+- [First Remediation](First-Remediation): watch a failure turn into an AI remediation task.
 
 ## Fastest Path
 
