@@ -1,0 +1,31 @@
+<svg width="1200" height="210" viewBox="0 0 1200 210" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="210" rx="26" fill="#20303A"/>
+  <rect x="20" y="20" width="1160" height="170" rx="22" fill="#263A45" stroke="#405665" stroke-width="2"/>
+
+  <rect x="56" y="66" width="132" height="34" rx="17" fill="#F5F1E8"/>
+  <text x="122" y="89" text-anchor="middle" fill="#1C2A33" font-family="Trebuchet MS, Avenir Next, Arial, sans-serif" font-size="16" font-weight="700">SoloDev</text>
+
+  <text x="56" y="132" fill="#FFF8ED" font-family="Trebuchet MS, Avenir Next, Arial, sans-serif" font-size="30" font-weight="700">One platform for the full remediation loop.</text>
+  <text x="56" y="159" fill="#CAD9E2" font-family="Trebuchet MS, Avenir Next, Arial, sans-serif" font-size="18">Build, observe, diagnose, and patch without stitching six separate tools together.</text>
+
+  <rect x="742" y="58" width="96" height="40" rx="20" fill="#355C7D"/>
+  <text x="790" y="83" text-anchor="middle" fill="#F5FAFF" font-family="Trebuchet MS, Avenir Next, Arial, sans-serif" font-size="16" font-weight="700">Detect</text>
+
+  <rect x="854" y="58" width="106" height="40" rx="20" fill="#2D6F63"/>
+  <text x="907" y="83" text-anchor="middle" fill="#F4FFFC" font-family="Trebuchet MS, Avenir Next, Arial, sans-serif" font-size="16" font-weight="700">Analyze</text>
+
+  <rect x="976" y="58" width="104" height="40" rx="20" fill="#E95D2A"/>
+  <text x="1028" y="83" text-anchor="middle" fill="#FFF9EF" font-family="Trebuchet MS, Avenir Next, Arial, sans-serif" font-size="16" font-weight="700">Propose</text>
+
+  <rect x="798" y="114" width="104" height="40" rx="20" fill="#8C6A3C"/>
+  <text x="850" y="139" text-anchor="middle" fill="#FFF8ED" font-family="Trebuchet MS, Avenir Next, Arial, sans-serif" font-size="16" font-weight="700">Validate</text>
+
+  <rect x="918" y="114" width="84" height="40" rx="20" fill="#A6402D"/>
+  <text x="960" y="139" text-anchor="middle" fill="#FFF7F3" font-family="Trebuchet MS, Avenir Next, Arial, sans-serif" font-size="16" font-weight="700">Apply</text>
+
+  <path d="M838 78H854" stroke="#89A0AE" stroke-width="3" stroke-linecap="round"/>
+  <path d="M960 78H976" stroke="#89A0AE" stroke-width="3" stroke-linecap="round"/>
+  <path d="M902 134H918" stroke="#89A0AE" stroke-width="3" stroke-linecap="round"/>
+  <path d="M850 98V114" stroke="#89A0AE" stroke-width="3" stroke-linecap="round"/>
+  <path d="M1028 98V114" stroke="#89A0AE" stroke-width="3" stroke-linecap="round"/>
+</svg>
