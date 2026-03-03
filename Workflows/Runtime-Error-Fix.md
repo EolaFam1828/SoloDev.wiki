@@ -1,5 +1,10 @@
 # Runtime Error Fix
 
+> **Status as of March 2026:** This workflow is fully implemented through step 5.
+> The `fix_this` MCP compound tool stops at patch generation — it does not auto-call
+> `remediation_apply`. The developer must explicitly apply the patch to create a fix
+> branch and draft PR.
+
 A step-by-step example showing how a runtime error reported to the Error Tracker leads to AI-generated remediation.
 
 ## Scenario
@@ -85,7 +90,11 @@ An MCP-connected agent can handle this workflow:
 ```
 1. Agent reads solodev://errors/active → sees new error
 2. Agent calls fix_this(error_id="db-connection-timeout")
-3. fix_this triggers remediation, monitors progress
-4. Agent retrieves the patch via remediation_get()
-5. Agent applies the patch to the codebase
+3. fix_this triggers remediation, monitors progress, returns patch
+4. Agent reviews the patch via remediation_get()
+5. Agent calls remediation_apply(identifier="rem-xxx") to create fix branch + draft PR
+6. Developer reviews and merges the draft PR
 ```
+
+> **Note:** `fix_this` stops at patch generation (step 3). It does not auto-call
+> `remediation_apply`. The agent or developer must explicitly apply.

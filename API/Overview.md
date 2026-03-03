@@ -1,5 +1,11 @@
 # API Overview
 
+> **Status as of March 2026:** All listed endpoints are registered and functional.
+> GitHub Actions CI is disabled; local `make verify` is the contributor gate.
+> The remediation API currently returns delivery state inside `metadata.delivery`;
+> a top-level typed `delivery` field is being added. Finding status update route is
+> not yet registered in the router.
+
 ## Philosophy
 
 SoloDev exposes all platform capabilities through a REST API and the MCP protocol. The API is designed for both human-driven clients (dashboards, CLI tools) and AI agent consumption. Every module has CRUD endpoints scoped to a space, and the MCP server provides tool-based access for AI agents.

@@ -1,5 +1,10 @@
 # Pipeline Failure Remediation
 
+> **Status as of March 2026:** Steps 1-4 (Detect → Analyze → Propose → Validate/confidence)
+> are fully automatic. Step 5 (Apply) requires an explicit `apply` call — it creates a fix
+> branch and draft PR but does not auto-merge or auto-re-run the pipeline. Validation of
+> applied fixes via real pipeline execution is not yet implemented.
+
 A step-by-step walkthrough of how SoloDev detects and fixes a pipeline failure, demonstrating the full SoloDev Loop.
 
 ## Scenario
@@ -87,7 +92,7 @@ curl http://localhost:3000/api/v1/spaces/my-space/remediations/rem-42 \
 remediation_get(identifier="rem-42")
 ```
 
-The developer reviews the diff, applies it to the codebase, and pushes. The pipeline re-runs and passes.
+The developer reviews the diff, then calls `POST /remediations/rem-42/apply` (or `remediation_apply` via MCP). This creates a fix branch and draft PR. The developer reviews and merges the PR manually.
 
 ## Current vs. Planned
 
@@ -96,5 +101,5 @@ The developer reviews the diff, applies it to the codebase, and pushes. The pipe
 | Detect | Automatic | Automatic |
 | Analyze | Automatic (Error Bridge) | Automatic |
 | Propose | Automatic (AI Worker) | Automatic |
-| Validate | Confidence score only | Full validation (tests, security scan) |
-| Apply | Manual (developer copies diff) | Auto-PR, auto-merge, auto-re-run |
+| Validate | Confidence score only | Real pipeline execution on fix branch |
+| Apply | Explicit apply → fix branch + draft PR | Auto-PR on completion, auto-merge, auto-re-run |

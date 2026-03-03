@@ -1,6 +1,8 @@
 # Milestones
 
-Planned development phases for SoloDev.
+> **Status as of March 2026:** Phase 1 is complete. Phase 2 is actively in progress —
+> draft-PR delivery is partially shipped (explicit apply), auto-merge and vector retrieval
+> remain planned. GitHub Actions are disabled; local `make verify` is the contributor gate.
 
 ## Phase 1 — Foundation (Complete)
 
@@ -30,11 +32,15 @@ Close the loop from failure detection to applied fix.
 
 | Milestone | Status |
 |-----------|--------|
+| Draft-PR delivery via explicit apply endpoint | **Partial** |
+| Remediation operator queue and detail UI | In Progress |
+| Typed delivery/validation state on API responses | In Progress |
+| Validation via real pipeline execution on fix branch | In Progress |
+| Context Engine v1 (multi-file, deterministic retrieval) | In Progress |
+| Remediation metrics and success rate tracking | In Progress |
 | Vector retrieval over repository for richer LLM context | Planned |
-| Auto-PR creation from generated patches | Planned |
 | Confidence-based auto-merge for trivial fixes | Planned |
-| Pipeline failure → remediation → re-run flow | Planned |
-| Remediation metrics and success rate tracking | Planned |
+| Self-healing pipeline re-run flow | Planned |
 
 ## Phase 3 — Autonomous Operations
 

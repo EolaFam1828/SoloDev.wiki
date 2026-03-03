@@ -1,6 +1,9 @@
 # Current State
 
-An honest description of what exists in SoloDev today.
+> **Status as of March 2026:** This page reflects the actual runtime state of SoloDev.
+> GitHub Actions are disabled; local `make verify` is the active contributor gate.
+> Pipelines, quality gates, health monitors, feature flags, and tech debt are implemented
+> as API/MCP surfaces but are not yet daily-driver-ready in the dashboard.
 
 ## Component Maturity
 
@@ -23,7 +26,7 @@ An honest description of what exists in SoloDev today.
 | Auto-Pipeline | **Implemented** | Stack detection, CI/CD YAML generation from file paths |
 | MCP Server | **Implemented** | 16 atomic tools, 5 compound tools, 7 resources, 5 prompts, stdio + HTTP |
 | Vector retrieval (Code Context Engine) | **Planned** | Embedding-based search for richer LLM context |
-| Auto-PR creation | **Planned** | Automatically open PRs from generated patches |
+| Draft-PR delivery | **Partial** | `POST /remediations/{id}/apply` creates fix branch + draft PR; not auto-triggered on completion |
 | Auto-merge (Agent Controller) | **Planned** | Configurable auto-merge for high-confidence patches |
 | Signal Correlator | **Planned** | Cross-signal correlation between errors, failures, and metrics |
 | Multi-agent MCP orchestration | **Planned** | Coordinate multiple AI agents across platform operations |
@@ -36,15 +39,17 @@ An honest description of what exists in SoloDev today.
 3. Detect stack → Generate pipeline YAML → Execute pipeline
 4. AI agent connects via MCP → Uses tools to interact with all modules
 5. Configure quality gates → Evaluate code → Solo Gate enforces based on mode
+6. Completed remediation → `apply` endpoint → Fix branch + draft PR on target repo
 
 ## What Does Not Work Yet
 
-1. Auto-PR creation from patches (developer must manually apply diffs)
+1. Auto-triggered PR creation on remediation completion (requires explicit apply call)
 2. Auto-merge for high-confidence patches
 3. Self-healing pipeline loop (fix → re-run → verify)
-4. Vector-based code retrieval for richer AI context
-5. Cross-signal correlation
-6. Multi-agent orchestration
+4. Validation of applied remediations via real pipeline execution
+5. Vector-based code retrieval for richer AI context
+6. Cross-signal correlation
+7. Multi-agent orchestration
 
 ## Known Limitations
 
@@ -52,3 +57,6 @@ An honest description of what exists in SoloDev today.
 - Finding status update route is not yet registered in the router
 - Health check → remediation path is not yet connected
 - No external webhook or notification delivery
+- GitHub Actions CI is disabled; local `make verify` is the active gate
+- Dashboard surfaces for pipelines, quality, health, feature flags, and tech debt are catalog-level, not daily-driver-ready
+- MCP tool/resource/prompt counts are coded, not runtime-gated (the wiki lists fixed numbers)
