@@ -2,9 +2,9 @@
 
 > **Status as of March 2026:** All listed endpoints are registered and functional.
 > GitHub Actions CI is disabled; local `make verify` is the contributor gate.
-> The remediation API currently returns delivery state inside `metadata.delivery`;
-> a top-level typed `delivery` field is being added. Finding status update route is
-> not yet registered in the router.
+> The remediation API returns top-level `delivery`, `validation`, and `context` fields
+> (projected from metadata). New endpoints: `POST /validate` for pipeline validation,
+> `GET /metrics` for time-windowed remediation metrics.
 
 ## Philosophy
 

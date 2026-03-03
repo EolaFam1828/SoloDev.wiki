@@ -1,10 +1,10 @@
 # MCP Server
 
-> **Status as of March 2026:** Implemented with 16 atomic tools, 5 compound tools, 7
-> resources, 5 prompts. These counts are coded in the binary — they are not runtime-gated
-> or dynamically discovered. The `fix_this` compound tool generates a patch but does not
-> auto-call `remediation_apply`; the agent must explicitly apply. `remediation_apply`
-> creates a fix branch and draft PR via the delivery service.
+> **Status as of March 2026:** Implemented with 17 atomic tools (including `remediation_metrics`),
+> 5 compound tools, 7 resources, 5 prompts. The `fix_this` compound tool generates a patch
+> but does not auto-call `remediation_apply`; the agent must explicitly apply.
+> `remediation_apply` creates a fix branch and draft PR via the delivery service.
+> `remediation_validate` triggers pipeline validation on the fix branch.
 
 ## Purpose
 

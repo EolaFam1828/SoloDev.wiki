@@ -1,8 +1,9 @@
 # Milestones
 
-> **Status as of March 2026:** Phase 1 is complete. Phase 2 is actively in progress —
-> draft-PR delivery is partially shipped (explicit apply), auto-merge and vector retrieval
-> remain planned. GitHub Actions are disabled; local `make verify` is the contributor gate.
+> **Status as of March 2026:** Phase 1 is complete. Phase 2 core loop is shipped —
+> delivery, validation, context engine v1, metrics, and the operator UI are all live.
+> Vector retrieval (context engine v2), auto-merge, and self-healing remain planned.
+> GitHub Actions are disabled; local `make verify` is the contributor gate.
 
 ## Phase 1 — Foundation (Complete)
 
@@ -32,12 +33,14 @@ Close the loop from failure detection to applied fix.
 
 | Milestone | Status |
 |-----------|--------|
-| Draft-PR delivery via explicit apply endpoint | **Partial** |
-| Remediation operator queue and detail UI | In Progress |
-| Typed delivery/validation state on API responses | In Progress |
-| Validation via real pipeline execution on fix branch | In Progress |
-| Context Engine v1 (multi-file, deterministic retrieval) | In Progress |
-| Remediation metrics and success rate tracking | In Progress |
+| Draft-PR delivery via explicit apply endpoint | **Done** |
+| Remediation operator queue and detail UI | **Done** |
+| Typed delivery/validation/context on API responses | **Done** |
+| Validation via real pipeline execution on fix branch | **Done** |
+| Context Engine v1 (provenance-aware structured prompts) | **Done** |
+| Remediation metrics and success rate tracking | **Done** |
+| Dashboard loop health + metrics panels | **Done** |
+| MCP `remediation_validate` and `remediation_metrics` tools | **Done** |
 | Vector retrieval over repository for richer LLM context | Planned |
 | Confidence-based auto-merge for trivial fixes | Planned |
 | Self-healing pipeline re-run flow | Planned |

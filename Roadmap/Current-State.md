@@ -25,8 +25,11 @@
 | Tech Debt Tracker | **Implemented** | Item CRUD, severity, categorization |
 | Auto-Pipeline | **Implemented** | Stack detection, CI/CD YAML generation from file paths |
 | MCP Server | **Implemented** | 16 atomic tools, 5 compound tools, 7 resources, 5 prompts, stdio + HTTP |
-| Vector retrieval (Code Context Engine) | **Planned** | Embedding-based search for richer LLM context |
-| Draft-PR delivery | **Partial** | `POST /remediations/{id}/apply` creates fix branch + draft PR; not auto-triggered on completion |
+| Context Engine v1 | **Implemented** | Structured context bundles with provenance tracking; replaces raw string prompts |
+| Validation Service | **Implemented** | Pipeline-based validation of applied remediations with background poller |
+| Remediation Metrics | **Implemented** | Time-windowed metrics: success rate, avg confidence, MTTF, by-trigger breakdown |
+| Vector retrieval (Code Context Engine v2) | **Planned** | Embedding-based search for richer LLM context |
+| Draft-PR delivery | **Implemented** | `POST /remediations/{id}/apply` creates fix branch + draft PR |
 | Auto-merge (Agent Controller) | **Planned** | Configurable auto-merge for high-confidence patches |
 | Signal Correlator | **Planned** | Cross-signal correlation between errors, failures, and metrics |
 | Multi-agent MCP orchestration | **Planned** | Coordinate multiple AI agents across platform operations |
@@ -40,16 +43,19 @@
 4. AI agent connects via MCP → Uses tools to interact with all modules
 5. Configure quality gates → Evaluate code → Solo Gate enforces based on mode
 6. Completed remediation → `apply` endpoint → Fix branch + draft PR on target repo
+7. Applied remediation → `validate` endpoint → Pipeline runs on fix branch → Poller tracks result
+8. Dashboard shows loop health (awaiting apply, awaiting validation, validation failed)
+9. Dashboard shows 30-day remediation metrics (success rate, avg confidence, MTTF)
+10. Context engine builds provenance-tracked bundles for AI prompts
 
 ## What Does Not Work Yet
 
 1. Auto-triggered PR creation on remediation completion (requires explicit apply call)
 2. Auto-merge for high-confidence patches
-3. Self-healing pipeline loop (fix → re-run → verify)
-4. Validation of applied remediations via real pipeline execution
-5. Vector-based code retrieval for richer AI context
-6. Cross-signal correlation
-7. Multi-agent orchestration
+3. Self-healing pipeline loop (fix → re-run → verify fully automated)
+4. Vector-based code retrieval for richer AI context (Context Engine v2)
+5. Cross-signal correlation
+6. Multi-agent orchestration
 
 ## Known Limitations
 
