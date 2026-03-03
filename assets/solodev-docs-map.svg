@@ -1,0 +1,48 @@
+<svg width="1200" height="720" viewBox="0 0 1200 720" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="720" rx="32" fill="#F6F1E8"/>
+  <rect x="40" y="40" width="1120" height="640" rx="28" fill="#FFFDF8" stroke="#D9CFBD" stroke-width="2"/>
+
+  <path d="M600 170V280" stroke="#A78B61" stroke-width="4" stroke-linecap="round"/>
+  <path d="M382 245L520 315" stroke="#A78B61" stroke-width="4" stroke-linecap="round"/>
+  <path d="M818 245L680 315" stroke="#A78B61" stroke-width="4" stroke-linecap="round"/>
+  <path d="M402 500L530 420" stroke="#A78B61" stroke-width="4" stroke-linecap="round"/>
+  <path d="M798 500L670 420" stroke="#A78B61" stroke-width="4" stroke-linecap="round"/>
+
+  <rect x="470" y="280" width="260" height="160" rx="28" fill="#1D2935"/>
+  <text x="600" y="336" text-anchor="middle" fill="#FFF8EC" font-family="Segoe UI, Arial, sans-serif" font-size="42" font-weight="700">SoloDev</text>
+  <text x="600" y="374" text-anchor="middle" fill="#D5E2EA" font-family="Segoe UI, Arial, sans-serif" font-size="20">One platform for code, signals,</text>
+  <text x="600" y="402" text-anchor="middle" fill="#D5E2EA" font-family="Segoe UI, Arial, sans-serif" font-size="20">AI remediation, and agent workflows</text>
+
+  <rect x="430" y="84" width="340" height="120" rx="24" fill="#E95D2A"/>
+  <text x="470" y="130" fill="#FFF8EC" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="700">Understand the system</text>
+  <text x="470" y="164" fill="#FFF0E7" font-family="Segoe UI, Arial, sans-serif" font-size="18">Why SoloDev</text>
+  <text x="635" y="164" fill="#FFF0E7" font-family="Segoe UI, Arial, sans-serif" font-size="18">Core Concepts</text>
+  <text x="470" y="190" fill="#FFF0E7" font-family="Segoe UI, Arial, sans-serif" font-size="18">Architecture</text>
+  <text x="635" y="190" fill="#FFF0E7" font-family="Segoe UI, Arial, sans-serif" font-size="18">Modules</text>
+
+  <rect x="110" y="168" width="260" height="138" rx="24" fill="#2E7A6A"/>
+  <text x="150" y="214" fill="#F3FFF9" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="700">Build and ship</text>
+  <text x="150" y="248" fill="#DDF7EF" font-family="Segoe UI, Arial, sans-serif" font-size="18">Getting Started</text>
+  <text x="150" y="274" fill="#DDF7EF" font-family="Segoe UI, Arial, sans-serif" font-size="18">Quick Start</text>
+  <text x="150" y="300" fill="#DDF7EF" font-family="Segoe UI, Arial, sans-serif" font-size="18">Deployment</text>
+
+  <rect x="830" y="168" width="260" height="138" rx="24" fill="#355C7D"/>
+  <text x="870" y="214" fill="#F3F9FF" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="700">Automate the loop</text>
+  <text x="870" y="248" fill="#DDEAF7" font-family="Segoe UI, Arial, sans-serif" font-size="18">Workflows</text>
+  <text x="870" y="274" fill="#DDEAF7" font-family="Segoe UI, Arial, sans-serif" font-size="18">API and Events</text>
+  <text x="870" y="300" fill="#DDEAF7" font-family="Segoe UI, Arial, sans-serif" font-size="18">MCP and agents</text>
+
+  <rect x="110" y="486" width="292" height="138" rx="24" fill="#A6402D"/>
+  <text x="150" y="532" fill="#FFF7F3" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="700">Contribute with context</text>
+  <text x="150" y="566" fill="#FFE8DF" font-family="Segoe UI, Arial, sans-serif" font-size="18">Development Setup</text>
+  <text x="150" y="592" fill="#FFE8DF" font-family="Segoe UI, Arial, sans-serif" font-size="18">Coding Standards</text>
+  <text x="150" y="618" fill="#FFE8DF" font-family="Segoe UI, Arial, sans-serif" font-size="18">Architecture Decisions</text>
+
+  <rect x="798" y="486" width="292" height="138" rx="24" fill="#4F6D7A"/>
+  <text x="838" y="532" fill="#F6FBFF" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="700">Track direction</text>
+  <text x="838" y="566" fill="#E0EFF7" font-family="Segoe UI, Arial, sans-serif" font-size="18">Roadmap</text>
+  <text x="838" y="592" fill="#E0EFF7" font-family="Segoe UI, Arial, sans-serif" font-size="18">Reference and FAQ</text>
+  <text x="838" y="618" fill="#E0EFF7" font-family="Segoe UI, Arial, sans-serif" font-size="18">License and Notice</text>
+
+  <text x="600" y="646" text-anchor="middle" fill="#6A5B45" font-family="Segoe UI, Arial, sans-serif" font-size="20">The wiki is now organized around reader intent: understand, run, automate, and contribute.</text>
+</svg>

@@ -1,0 +1,40 @@
+<svg width="1200" height="260" viewBox="0 0 1200 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="260" rx="28" fill="#FFF9F0"/>
+  <rect x="24" y="24" width="1152" height="212" rx="22" fill="#FFFCF6" stroke="#E3D7C4" stroke-width="2"/>
+
+  <rect x="62" y="86" width="178" height="88" rx="20" fill="#355C7D"/>
+  <text x="151" y="121" text-anchor="middle" fill="#F4FAFF" font-family="Segoe UI, Arial, sans-serif" font-size="18">1. Detect</text>
+  <text x="151" y="147" text-anchor="middle" fill="#DCEBFA" font-family="Segoe UI, Arial, sans-serif" font-size="14">Pipeline failures, runtime errors,</text>
+  <text x="151" y="165" text-anchor="middle" fill="#DCEBFA" font-family="Segoe UI, Arial, sans-serif" font-size="14">security findings, health issues</text>
+
+  <rect x="282" y="86" width="178" height="88" rx="20" fill="#2E7A6A"/>
+  <text x="371" y="121" text-anchor="middle" fill="#F3FFF9" font-family="Segoe UI, Arial, sans-serif" font-size="18">2. Analyze</text>
+  <text x="371" y="147" text-anchor="middle" fill="#DDF7EF" font-family="Segoe UI, Arial, sans-serif" font-size="14">Bridge services capture logs,</text>
+  <text x="371" y="165" text-anchor="middle" fill="#DDF7EF" font-family="Segoe UI, Arial, sans-serif" font-size="14">code context, metadata, severity</text>
+
+  <rect x="502" y="86" width="178" height="88" rx="20" fill="#E95D2A"/>
+  <text x="591" y="121" text-anchor="middle" fill="#FFF9F0" font-family="Segoe UI, Arial, sans-serif" font-size="18">3. Propose</text>
+  <text x="591" y="147" text-anchor="middle" fill="#FFF0E7" font-family="Segoe UI, Arial, sans-serif" font-size="14">AI worker generates a diff,</text>
+  <text x="591" y="165" text-anchor="middle" fill="#FFF0E7" font-family="Segoe UI, Arial, sans-serif" font-size="14">explanation, and confidence score</text>
+
+  <rect x="722" y="86" width="178" height="88" rx="20" fill="#8B6A3D"/>
+  <text x="811" y="121" text-anchor="middle" fill="#FFF8EC" font-family="Segoe UI, Arial, sans-serif" font-size="18">4. Validate</text>
+  <text x="811" y="147" text-anchor="middle" fill="#F4EADB" font-family="Segoe UI, Arial, sans-serif" font-size="14">Rules, confidence checks, and</text>
+  <text x="811" y="165" text-anchor="middle" fill="#F4EADB" font-family="Segoe UI, Arial, sans-serif" font-size="14">developer approval gate the patch</text>
+
+  <rect x="942" y="86" width="178" height="88" rx="20" fill="#A6402D"/>
+  <text x="1031" y="121" text-anchor="middle" fill="#FFF7F3" font-family="Segoe UI, Arial, sans-serif" font-size="18">5. Apply</text>
+  <text x="1031" y="147" text-anchor="middle" fill="#FFE8DF" font-family="Segoe UI, Arial, sans-serif" font-size="14">A human or agent reviews, merges,</text>
+  <text x="1031" y="165" text-anchor="middle" fill="#FFE8DF" font-family="Segoe UI, Arial, sans-serif" font-size="14">and feeds the result back to code</text>
+
+  <path d="M240 130H282" stroke="#A78B61" stroke-width="4" stroke-linecap="round"/>
+  <path d="M460 130H502" stroke="#A78B61" stroke-width="4" stroke-linecap="round"/>
+  <path d="M680 130H722" stroke="#A78B61" stroke-width="4" stroke-linecap="round"/>
+  <path d="M900 130H942" stroke="#A78B61" stroke-width="4" stroke-linecap="round"/>
+  <path d="M240 130L228 122V138L240 130Z" fill="#A78B61"/>
+  <path d="M460 130L448 122V138L460 130Z" fill="#A78B61"/>
+  <path d="M680 130L668 122V138L680 130Z" fill="#A78B61"/>
+  <path d="M900 130L888 122V138L900 130Z" fill="#A78B61"/>
+
+  <text x="600" y="213" text-anchor="middle" fill="#6A5B45" font-family="Segoe UI, Arial, sans-serif" font-size="18">SoloDev turns operational signals into code changes without forcing you to stitch six separate tools together.</text>
+</svg>

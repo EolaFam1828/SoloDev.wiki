@@ -2,6 +2,22 @@
 
 SoloDev is an open-source DevOps platform built on [Gitness by Harness](https://github.com/harness/gitness). It extends the Gitness core (Git hosting, CI/CD pipelines, Gitspaces, artifact registries) with an intelligence layer that connects runtime failures and security findings to AI-generated code fixes. This page is the canonical architecture reference.
 
+## Use This Page To
+
+- See the full system shape before diving into individual modules.
+- Understand how SoloDev layers on top of the inherited Gitness foundation.
+- Map major documentation sections to concrete packages in the repository.
+
+## Jump To
+
+| Topic | Page |
+| --- | --- |
+| Control plane responsibilities | [Control Plane](Control-Plane) |
+| Event and signal movement | [Data Flow](Data-Flow) |
+| Upstream integration boundary | [Harness Integration](Harness-Integration) |
+| Runtime footprint and topology | [Deployment Topology](Deployment-Topology) |
+| Product capability map | [Modules Overview](../Modules/Overview) |
+
 ## Master Architecture Diagram
 
 This diagram is the anchor for the entire project. Every component described in the documentation maps to a node in this diagram.
@@ -179,3 +195,9 @@ SoloDev uses SQLite for local development and PostgreSQL for production. Schema 
 ## Authentication
 
 All API requests require a Bearer token (Personal Access Token) in the `Authorization` header. The MCP stdio transport reads the token from the `SOLODEV_TOKEN` environment variable. See [Getting Started](../Getting-Started/Quick-Start) for setup instructions.
+
+## Read Next
+
+- [Modules Overview](../Modules/Overview)
+- [Workflows Overview](../Workflows/Overview)
+- [API Overview](../API/Overview)

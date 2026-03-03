@@ -2,6 +2,12 @@
 
 SoloDev is an open-source DevOps platform built on [Gitness by Harness](https://github.com/harness/gitness), extended with an AI intelligence layer for solo developers. This page describes the technical gaps in current DevOps tooling that motivated the project.
 
+## Read This Page If
+
+- You want the product rationale before looking at implementation details.
+- You are comparing SoloDev to a stack of separate CI, observability, and security tools.
+- You need to understand why the project is built around a closed-loop remediation model.
+
 ## The Solo Developer's DevOps Problem
 
 A solo developer shipping a SaaS product needs the same operational capabilities as a team — CI/CD, error tracking, security scanning, uptime monitoring, quality enforcement — but has none of the headcount to configure, integrate, and maintain them. The typical result is a fragmented stack: GitHub for code, GitHub Actions for CI, Sentry for errors, UptimeRobot for monitoring, Snyk for security, and manual processes to connect insights across tools. Each service has its own billing, configuration, and alert fatigue. None of them can act on what they find.
@@ -31,3 +37,9 @@ Existing DevOps platforms expose REST APIs designed for human-driven dashboards 
 SoloDev consolidates code hosting, pipelines, error tracking, security scanning, quality enforcement, health monitoring, and AI-driven remediation into a single deployable binary. When an error is reported or a pipeline fails, the Error Bridge automatically creates a remediation task. The AI Worker sends the error context to an LLM and produces a unified diff patch. The MCP server exposes the entire platform to AI agents. Instead of switching between six tools and manually connecting insights, a solo developer gets a single system where failures flow directly to fixes.
 
 SoloDev is not just DevOps tooling. It is an autonomous feedback system for software development. The platform detects problems, analyzes them, proposes solutions, validates confidence, and applies changes. The developer supervises the loop rather than performing every step manually.
+
+## Read Next
+
+- [Core Concepts](Core-Concepts/Overview)
+- [Architecture Overview](Architecture/Overview)
+- [Reference Comparisons](Reference/Comparisons)

@@ -1,6 +1,12 @@
 # Quick Start
 
-Get SoloDev running in minutes.
+Get SoloDev running locally with the shortest path.
+
+## Before You Begin
+
+- Review [Requirements](Requirements) if you have not set up the local dependencies yet.
+- Expect a working local SoloDev instance at `http://localhost:3000` when this page is complete.
+- Use this page for speed; use [Installation](Installation) if you want the longer setup walkthrough.
 
 ## 1. Clone and Start
 
@@ -41,7 +47,7 @@ Navigate to the SoloDev dashboard from the sidebar menu. It shows summary cards 
 - Feature Flags
 - Tech Debt
 
-## 6. Next Steps
+## Read Next
 
 - [First Pipeline](First-Pipeline) — Run a CI/CD pipeline
 - [First Remediation](First-Remediation) — See the AI remediation loop in action
